@@ -26,6 +26,19 @@
 
         <section class="container copy-all">
             <h2 class="title">모든 테스트 규칙 보기 및 복사</h2>
+            <aside class="rule-conflict-note" aria-labelledby="rule-conflict-title">
+                <h3 id="rule-conflict-title">전체 규칙 동시 적용 시 주의</h3>
+                <dl>
+                    <dt>실패할 수 있는 테스트</dt>
+                    <dd><code>no-xhr-if</code>, <code>json-prune-xhr-response</code></dd>
+                    <dt>이유</dt>
+                    <dd>
+                        XHR 요청 편집 규칙이 먼저 적용되면 기존 생성자로 새 XHR
+                        객체를 만듭니다. 이 경우 뒤에 적용된 요청 차단이나 응답
+                        JSON 정리가 실행되지 않을 수 있습니다.
+                    </dd>
+                </dl>
+            </aside>
             <div class="buttons">
                 <button
                     type="button"
