@@ -2,9 +2,9 @@
     {
         "id": "1",
         "title": "기본 텍스트 치환",
-        "desc": "Fetch 응답에서 'ads' 문자열을 'removed'로 치환",
+        "desc": "/api/replace-data1의 Fetch 응답에서 'ads' 문자열을 'removed'로 치환",
         "scriptlet": "trusted-replace-fetch-response",
-        "scriptletParams": ["ads", "removed"],
+        "scriptletParams": ["ads", "removed", "url:/api/replace-data1"],
         "target": "<div class='target'><script>window.trfr_1 = null; fetch('/api/replace-data1').then(res => res.text()).then(data => { window.trfr_1 = data; }).catch(e => {});</script></div>",
         "verification": "textEquals:window.trfr_1:This content has removed content"
     },
