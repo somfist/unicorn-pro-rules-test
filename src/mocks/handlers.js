@@ -93,6 +93,12 @@ const xhrHandlers = Object.keys(xhrMockResponses)
     .flat()
     .concat(http.get('/api/skip', () => HttpResponse.json(skipMockResponse)));
 
+const fetchData11 = {
+    jpfr_ads11: 123,
+    jpfr_content11: 'test',
+    jpfr_tracking11: 'seoul',
+};
+
 const fetchMockResponses = {
     '/api/fetch-data1': {
         jpfr_ads1: 1,
@@ -190,6 +196,8 @@ const fetchMockResponses = {
         jpfr_content10: 'keep',
         jpfr_tracking10: 'ok',
     },
+    '/api/fetch-data11': fetchData11,
+    '/api/control-fetch-data11': fetchData11,
     '/api/fetch-put-data': 'original-response-fetch-put',
 };
 
@@ -275,6 +283,7 @@ export const noXhrIfMockResponses = {
     '/api/block-rand': 'original-response-rand',
     '/api/block-method-rand': 'original-response-method-rand',
     '/api/redefine-nxif-constructor': 'original-response-redefine-nxif-constructor',
+    '/api/abort-pending-xhr': 'original-response-abort-pending-xhr',
 };
 
 const noXhrIfHandlers = Object.keys(noXhrIfMockResponses).map((path) => {
@@ -345,6 +354,7 @@ const echoPaths = [
     '/api/edit-xhr-request-12',
     '/api/edit-xhr-request-13',
     '/api/edit-xhr-request-14',
+    '/api/edit-xhr-request-wildcard-order',
 
     '/api/echo',
     '/api/exclude-14',
@@ -374,4 +384,10 @@ export const handlers = [
     ...noXhrIfHandlers,
     ...noFetchIfHandlers,
     ...echoHandlers,
+    http.get('https://fetch-fixture.invalid/api/replace-full-url9-target', () =>
+        HttpResponse.text('Target payload: sample-marker.')
+    ),
+    http.get('https://fetch-fixture.invalid/api/replace-full-url9-control', () =>
+        HttpResponse.text('Control payload: sample-marker.')
+    ),
 ];
