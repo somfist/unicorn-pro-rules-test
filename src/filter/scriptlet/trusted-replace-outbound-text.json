@@ -114,13 +114,13 @@
     },
     {
         "id": "9",
-        "title": "JSON.stringify의 undefined 반환 유지",
-        "desc": "JSON.stringify(undefined)가 예외 없이 원시값 undefined를 반환하는지 확인합니다.",
+        "title": "JSON.stringify 치환 및 undefined 반환 유지",
+        "desc": "객체를 직렬화한 문자열에서 TRPOT9_BEFORE가 TRPOT9_AFTER로 치환되고 JSON.stringify(undefined)가 예외 없이 원시값 undefined를 반환해야 통과합니다.",
         "scriptlet": "trusted-replace-outbound-text",
         "scriptletParams": ["JSON.stringify", "TRPOT9_BEFORE", "TRPOT9_AFTER"],
-        "beforeValue": "정상 반환 · undefined",
-        "observations": [{ "label": "JSON.stringify(undefined) 호출 결과" }],
-        "target": "<div class='target'><script>(function(){try{const result=JSON.stringify(undefined);window.trpot_9=result===undefined?'정상 반환 · undefined':'다른 값 반환 · '+(result===null?'null':typeof result);}catch(error){window.trpot_9='예외 발생 · '+(error?.name??'Error');}}())</script></div>",
-        "verification": "textEquals:window.trpot_9:정상 반환 · undefined"
+        "beforeValue": "{\"value\":\"TRPOT9_BEFORE\"} | 정상 반환 · undefined",
+        "observations": [{ "label": "객체 직렬화 결과와 undefined 호출 결과" }],
+        "target": "<div class='target'><script>(function(){let serialized,outcome;try{serialized=JSON.stringify({value:'TRPOT9_BEFORE'});const result=JSON.stringify(undefined);outcome=result===undefined?'정상 반환 · undefined':'다른 값 반환 · '+(result===null?'null':typeof result);}catch(error){outcome='예외 발생 · '+(error?.name??'Error');}window.trpot_9=(typeof serialized==='string'?serialized:'객체 직렬화 결과가 문자열 아님')+' | '+outcome;}())</script></div>",
+        "verification": "textEquals:window.trpot_9:{\"value\":\"TRPOT9_AFTER\"} | 정상 반환 · undefined"
     }
 ]
