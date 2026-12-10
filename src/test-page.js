@@ -244,6 +244,13 @@ function createTestSection(
     const h1El = document.createElement('h1');
     h1El.textContent = `${id}. ${title}`;
     divTitle.appendChild(h1El);
+    if (pageType === 'trusted-replace-fetch-response' && String(id) === '9') {
+        const actionBtn = document.createElement('button');
+        actionBtn.type = 'button';
+        actionBtn.id = 'trfr_9_btn';
+        actionBtn.textContent = '요청 실행';
+        divTitle.appendChild(actionBtn);
+    }
     if (
         ((pageType === 'json-prune-xhr-response' && String(id) === '9') ||
             (pageType === 'json-prune-fetch-response' && String(id) === '9'))
@@ -278,12 +285,30 @@ function createTestSection(
     }
     if (
         pageType === 'trusted-json-edit-xhr-request' &&
-        String(id) === '14'
+        ['14', '15'].includes(String(id))
     ) {
         const actionBtn = document.createElement('button');
-        actionBtn.id = 'tjexr_14_btn';
-        actionBtn.textContent = '/api/edit-xhr-request-14 요청';
+        actionBtn.id = `tjexr_${id}_btn`;
+        actionBtn.textContent = String(id) === '14' ? '/api/edit-xhr-request-14 요청' : '요청 실행';
         actionBtn.style.marginLeft = 'auto';
+        actionBtn.style.fontSize = '12px';
+        actionBtn.style.padding = '4px 8px';
+        actionBtn.style.cursor = 'pointer';
+        divTitle.appendChild(actionBtn);
+    }
+    if (pageType === 'trusted-replace-fetch-response' && String(id) === '7') {
+        const actionBtn = document.createElement('button');
+        actionBtn.type = 'button';
+        actionBtn.id = 'trfr_7_btn';
+        actionBtn.textContent = '요청 실행';
+        divTitle.appendChild(actionBtn);
+    }
+
+    if (pageType === 'no-xhr-if' && String(id) === '14') {
+        const actionBtn = document.createElement('button');
+        actionBtn.type = 'button';
+        actionBtn.id = 'nxif_14_btn';
+        actionBtn.textContent = '요청 실행';
         actionBtn.style.fontSize = '12px';
         actionBtn.style.padding = '4px 8px';
         actionBtn.style.cursor = 'pointer';
